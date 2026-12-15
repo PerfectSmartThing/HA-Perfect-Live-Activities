@@ -11,12 +11,27 @@ class PerfectLiveActivitiesCard extends HTMLElement {
   getCardSize() { return 6; }
 
   async _api(path = "", options = {}) {
-    const response = await fetch(`/api/perfect_live_activities/rules${path}`, {
-      ...options, headers: { "Content-Type": "application/json", ...(options.headers || {}) },
-    });
-    const data = await response.json();
-    if (!response.ok) throw new Error(data.error || response.statusText);
-    return data;
+    // Use Home Assistant's authenticated frontend API helper. A plain fetch()
+    // does not automatically attach the user's HA access token to this request.
+    if (!this._hass?.callApi) {
+      throw new Error("Home Assistant API is not ready. Please reload the panel.");
+    }
+
+    const method = options.method || "GET";
+    let data;
+    if (options.body !== undefined) {
+      data = typeof options.body === "string" ? JSON.parse(options.body) : options.body;
+    }
+
+    try {
+      return await this._hass.callApi(
+        method,
+        `perfect_live_activities/rules${path}`,
+        data
+      );
+    } catch (err) {
+      throw new Error(err?.message || `Home Assistant API request failed (${method}).`);
+    }
   }
 
   _render() {
