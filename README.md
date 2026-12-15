@@ -43,7 +43,7 @@ This repository is intended to be installed as a **HACS custom repository** duri
 
 1. In Home Assistant, open **HACS**.
 2. Open the three-dot menu and choose **Custom repositories**.
-3. Add `https://github.com/perfect-smart-thing/ha-perfect-live-activities`.
+3. Add `https://github.com/PerfectSmartThing/HA-Perfect-Live-Activities`.
 4. Select **Integration** as the category and add the repository.
 5. Find **Perfect Live Activities** in HACS and download it.
 6. Restart Home Assistant.
