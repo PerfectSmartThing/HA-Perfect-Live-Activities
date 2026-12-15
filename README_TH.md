@@ -43,7 +43,7 @@ Perfect Live Activities เป็น Custom Integration ของ Home Assistant
 1. เปิด **HACS** ใน Home Assistant
 2. กดเมนูสามจุด แล้วเลือก **Custom repositories**
 3. เพิ่ม Repository นี้:
-   `https://github.com/perfect-smart-thing/ha-perfect-live-activities`
+   `https://github.com/PerfectSmartThing/HA-Perfect-Live-Activities`
 4. เลือก Category เป็น **Integration** แล้วกด Add
 5. ค้นหา **Perfect Live Activities** ใน HACS แล้วกด Download
 6. Restart Home Assistant
