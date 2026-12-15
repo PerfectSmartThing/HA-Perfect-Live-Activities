@@ -1,0 +1,13 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Perfect Live Activities",
+        "description": "Create Live Activities and Android Live Updates from Home Assistant entities."
+      }
+    },
+    "abort": {
+      "single_instance_allowed": "Only one instance is supported."
+    }
+  }
+}
