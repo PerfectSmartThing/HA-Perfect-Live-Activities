@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.3.0 — Native Sidebar Configuration
+
+- Added a native Home Assistant sidebar panel for creating, editing, and deleting Live Activity rules.
+- Reused the existing visual rule editor inside the panel; no Lovelace dashboard card or resource registration is required.
+- Kept the Lovelace card available as an optional dashboard interface.
+- Registered the panel through Home Assistant's custom panel integration and remove it when the config entry unloads.
+- Updated installation and first-activity instructions in English and Thai.
+- Passed Python compilation and JavaScript syntax checks; live Home Assistant end-to-end testing is still required.
+
 ## 0.2.0 — Developer Preview
 
 - Added a repeatable Data Builder for entity state, entity attribute, static text, and advanced template elements.

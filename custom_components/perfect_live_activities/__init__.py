@@ -7,6 +7,7 @@ from pathlib import Path
 from typing import Any
 
 from homeassistant.components.http import StaticPathConfig
+from homeassistant.components import frontend, panel_custom
 from homeassistant.core import HomeAssistant, callback, Event, State
 from homeassistant.helpers import config_validation as cv
 from homeassistant.helpers.event import async_track_state_change_event
@@ -247,11 +248,24 @@ async def async_setup_entry(hass: HomeAssistant, entry) -> bool:
     hass.data.setdefault(DOMAIN, {})[entry.entry_id] = manager
     await manager.async_load()
 
-    # Serve the Lovelace card from the integration package.
-    card_path = Path(__file__).parent / "www" / "perfect-live-activities-card.js"
+    # Serve the panel and shared editor assets from the integration package.
+    www_path = Path(__file__).parent / "www"
     await hass.http.async_register_static_paths([
-        StaticPathConfig("/perfect_live_activities/perfect-live-activities-card.js", str(card_path), True)
+        StaticPathConfig("/perfect_live_activities", str(www_path), True)
     ])
+
+    # Native Home Assistant sidebar panel. The panel hosts the same editor
+    # component as the optional Lovelace card, so no dashboard resource is needed.
+    await panel_custom.async_register_panel(
+        hass,
+        webcomponent_name="perfect-live-activities-panel",
+        frontend_url_path="perfect-live-activities",
+        sidebar_title="Perfect Live Activities",
+        sidebar_icon="mdi:cellphone-message",
+        module_url="/perfect_live_activities/perfect-live-activities-panel.js",
+        require_admin=True,
+        config={},
+    )
 
     hass.http.register_view(ActivityApiView(manager))
     await hass.config_entries.async_forward_entry_setups(entry, [])
@@ -260,6 +274,7 @@ async def async_setup_entry(hass: HomeAssistant, entry) -> bool:
         for rule_id in list(manager.unsubs):
             manager._detach(rule_id)
         hass.data[DOMAIN].pop(entry.entry_id, None)
+        frontend.async_remove_panel(hass, "perfect-live-activities", warn_if_unknown=False)
         return True
 
     entry.async_on_unload(lambda: hass.async_create_task(_unload(entry)))
@@ -271,6 +286,7 @@ async def async_unload_entry(hass: HomeAssistant, entry) -> bool:
     if manager:
         for rule_id in list(manager.unsubs):
             manager._detach(rule_id)
+    frontend.async_remove_panel(hass, "perfect-live-activities", warn_if_unknown=False)
     return True
 
 

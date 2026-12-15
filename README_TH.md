@@ -4,15 +4,16 @@
 
 นำข้อมูลจาก Home Assistant มาแสดงเป็น Live Activities บน iPhone และ Live Updates บน Android
 
-> **Developer Preview — v0.2.0** รุ่นทดลองสำหรับทดสอบการทำงานเบื้องต้น ผ่านการตรวจสอบ Source Code และ Syntax แล้ว แต่ยังไม่ได้ทดสอบการทำงานแบบครบวงจรบน Home Assistant และอุปกรณ์มือถือจริงทุกกรณี จึงไม่ควรใช้แทนระบบแจ้งเตือนที่สำคัญหรือระบบความปลอดภัย
+> **Developer Preview — v0.3.0** รุ่นทดลองสำหรับทดสอบการทำงานเบื้องต้น ผ่านการตรวจสอบ Source Code และ Syntax แล้ว แต่ยังไม่ได้ทดสอบการทำงานแบบครบวงจรบน Home Assistant และอุปกรณ์มือถือจริงทุกกรณี จึงไม่ควรใช้แทนระบบแจ้งเตือนที่สำคัญหรือระบบความปลอดภัย
 
 ## โปรเจกต์นี้ทำอะไรได้บ้าง
 
-Perfect Live Activities เป็น Custom Integration ของ Home Assistant พร้อม Lovelace Card สำหรับสร้างกฎเพื่อเริ่ม อัปเดต และจบ Live Activities / Live Updates จากการเปลี่ยนสถานะของ Entity
+Perfect Live Activities เป็น Custom Integration ของ Home Assistant พร้อมหน้า Configuration ใน Sidebar ของ Home Assistant และ Lovelace Card (ตัวเลือกเสริม) สำหรับสร้างกฎเพื่อเริ่ม อัปเดต และจบ Live Activities / Live Updates จากการเปลี่ยนสถานะของ Entity
 
 ### ความสามารถในรุ่นทดลองนี้
 
-- ตั้งค่ากฎผ่าน Lovelace Card โดยไม่ต้องเขียน YAML สำหรับกฎ
+- ตั้งค่ากฎผ่านเมนู **Perfect Live Activities** ใน Sidebar โดยไม่ต้องเพิ่ม Lovelace Card หรือเขียน YAML สำหรับกฎ
+- ใช้ Native Home Assistant Panel และ Native Area / Device / Entity Picker
 - เริ่ม Activity เมื่อ Entity ที่เลือกเปลี่ยนเป็นสถานะที่กำหนด
 - ล้าง Activity เมื่อ Entity เปลี่ยนเป็นสถานะสิ้นสุดที่กำหนด (เลือกใช้หรือไม่ก็ได้)
 - เพิ่มข้อมูลในข้อความได้หลายรายการ:
@@ -43,33 +44,28 @@ Perfect Live Activities เป็น Custom Integration ของ Home Assistant
 1. เปิด **HACS** ใน Home Assistant
 2. กดเมนูสามจุด แล้วเลือก **Custom repositories**
 3. เพิ่ม Repository นี้:
-   `https://github.com/PerfectSmartThing/HA-Perfect-Live-Activities`
+   `https://github.com/perfect-smart-thing/ha-perfect-live-activities`
 4. เลือก Category เป็น **Integration** แล้วกด Add
 5. ค้นหา **Perfect Live Activities** ใน HACS แล้วกด Download
 6. Restart Home Assistant
-7. ไปที่ **Settings → Devices & services → Add integration**
-8. ค้นหา **Perfect Live Activities** แล้วเพิ่ม Integration
-9. หากระบบยังไม่ได้ลงทะเบียน Dashboard Resource ให้อัตโนมัติ ให้เพิ่ม Resource ด้วยค่าต่อไปนี้:
-   - URL: `/perfect_live_activities/perfect-live-activities-card.js`
-   - Resource type: **JavaScript module**
-10. เพิ่ม Manual Card ลงใน Dashboard:
+7. ไปที่ **Settings → Devices & services → Add integration** แล้วเพิ่ม **Perfect Live Activities** เพียงครั้งเดียว
+8. Restart Home Assistant หากเมนูยังไม่ปรากฏ จากนั้นเปิด **Perfect Live Activities** จาก Sidebar
 
-```yaml
-type: custom:perfect-live-activities-card
-```
-
-> การติดตั้งผ่าน HACS Custom Repository ไม่ได้หมายความว่าโปรเจกต์นี้อยู่ใน Official HACS Default Store แล้ว
+ไม่ต้องเพิ่ม Lovelace Resource และไม่ต้องเพิ่ม Card ลงใน Dashboard อีกต่อไป สำหรับผู้ที่ยังต้องการใช้ Card ใน Dashboard สามารถเพิ่ม Resource และใช้ Manual Card ได้ตามเดิม โดย URL คือ `/perfect_live_activities/perfect-live-activities-card.js` และ Resource type เป็น **JavaScript module**
 
 ## ทดลองสร้าง Activity แรก
 
-1. เปิด Dashboard ที่มี Perfect Live Activities Card
-2. เลือก Area และ/หรือ Device ก่อน แล้วจึงเลือก Trigger Entity
-3. กำหนดสถานะที่ใช้เริ่ม Activity เช่น `on`
-4. กำหนด End State ได้ เช่น `off` (ไม่บังคับ)
-5. ระบุ Notify Service ของ Companion App อย่างน้อยหนึ่งรายการ เช่น `notify.mobile_app_iphone`
-6. เพิ่ม Data Elements และตั้งค่าหน้าตาตามต้องการ
-7. กดบันทึก
-8. เปลี่ยนสถานะ Trigger Entity ให้ตรงกับ Start State เพื่อทดสอบ
+1. เปิด **Perfect Live Activities** จาก Sidebar
+2. กด **Create activity**
+3. เลือก Area และ/หรือ Device ก่อน แล้วจึงเลือก Trigger Entity (รายการ Entity จะถูกจำกัดตาม Scope ที่เลือก)
+4. กำหนดสถานะที่ใช้เริ่ม Activity เช่น `on`
+5. กำหนด End State ได้ เช่น `off` (ไม่บังคับ)
+6. ระบุ Notify Service ของ Companion App อย่างน้อยหนึ่งรายการ เช่น `notify.mobile_app_iphone`
+7. เพิ่ม Data Elements และตั้งค่าหน้าตาตามต้องการ
+8. กดบันทึก
+9. เปลี่ยนสถานะ Trigger Entity ให้ตรงกับ Start State เพื่อทดสอบ
+
+> การติดตั้งผ่าน HACS Custom Repository ไม่ได้หมายความว่าโปรเจกต์นี้อยู่ใน Official HACS Default Store แล้ว
 
 ระบบใช้ Notification `tag` เพื่อระบุว่าเป็น Activity เดิมที่ต้องอัปเดต ควรกำหนด Tag ที่ไม่ซ้ำกันสำหรับแต่ละกฎ
 

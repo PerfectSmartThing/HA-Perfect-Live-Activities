@@ -4,15 +4,16 @@
 
 Bring Home Assistant entities to your iPhone Live Activities and Android Live Updates.
 
-> **Developer Preview — v0.2.0.** This is an early release for testing. It has passed basic source/syntax checks, but has not yet been validated across real Home Assistant installations and mobile devices. Do not rely on it for critical alerts.
+> **Developer Preview — v0.3.0.** This is an early release for testing. It has passed basic source/syntax checks, but has not yet been validated across real Home Assistant installations and mobile devices. Do not rely on it for critical alerts.
 
 ## What it does
 
-Perfect Live Activities is a Home Assistant custom integration with a Lovelace card for creating mobile Live Activities and Live Updates from entity state changes.
+Perfect Live Activities is a Home Assistant custom integration with a native sidebar configuration panel and an optional Lovelace card for creating mobile Live Activities and Live Updates from entity state changes.
 
 ### Features in this preview
 
-- Configure activity rules from a Lovelace card; no YAML rule configuration is required.
+- Configure rules from the native **Perfect Live Activities** sidebar panel without adding a Lovelace card or writing YAML.
+- Use native Home Assistant Area, Device, and Entity pickers.
 - Start an activity when a selected entity reaches a configured state.
 - Clear the activity when the entity reaches an optional end state.
 - Build the activity message from multiple data elements:
@@ -42,33 +43,28 @@ This repository is intended to be installed as a **HACS custom repository** duri
 
 1. In Home Assistant, open **HACS**.
 2. Open the three-dot menu and choose **Custom repositories**.
-3. Add `https://github.com/PerfectSmartThing/HA-Perfect-Live-Activities`.
+3. Add `https://github.com/perfect-smart-thing/ha-perfect-live-activities`.
 4. Select **Integration** as the category and add the repository.
 5. Find **Perfect Live Activities** in HACS and download it.
 6. Restart Home Assistant.
-7. Go to **Settings → Devices & services → Add integration**.
-8. Search for **Perfect Live Activities** and add it.
-9. Add the dashboard resource if it is not registered automatically:
-   - URL: `/perfect_live_activities/perfect-live-activities-card.js`
-   - Resource type: **JavaScript module**
-10. Add a Manual card to a dashboard:
+7. Go to **Settings → Devices & services → Add integration** and add **Perfect Live Activities** once.
+8. If the sidebar item does not appear, restart Home Assistant, then open **Perfect Live Activities** from the sidebar.
 
-```yaml
-type: custom:perfect-live-activities-card
-```
-
-> HACS custom repositories are different from inclusion in the official HACS default store. This project is not claiming official-store listing.
+No Lovelace resource or dashboard card is required. The optional Lovelace card remains available for users who want it in a dashboard; its module URL is `/perfect_live_activities/perfect-live-activities-card.js` (JavaScript module).
 
 ## First activity
 
-1. Open the dashboard containing the Perfect Live Activities card.
-2. Select an Area and/or Device, then choose the trigger entity.
-3. Set the state that starts the activity (for example, `on`).
-4. Optionally set an end state (for example, `off`).
-5. Enter one or more Companion App notify services, for example `notify.mobile_app_iphone`.
-6. Add optional data elements and appearance settings.
-7. Save the activity rule.
-8. Change the trigger entity to the configured start state to test it.
+1. Open **Perfect Live Activities** from the sidebar.
+2. Select **Create activity**.
+3. Choose an Area and/or Device before selecting the trigger Entity. The entity list is scoped to the selected area/device.
+4. Set the start state, such as `on`.
+5. Optionally set an end state, such as `off`.
+6. Enter at least one Companion App notify service, such as `notify.mobile_app_iphone`.
+7. Add data elements and configure the appearance.
+8. Save the activity.
+9. Change the trigger entity to the configured start state to test it.
+
+> HACS custom repositories are different from inclusion in the official HACS default store. This project is not claiming official-store listing.
 
 The activity uses a notification `tag` to identify updates to the same activity. Use a unique tag for each activity rule.
 

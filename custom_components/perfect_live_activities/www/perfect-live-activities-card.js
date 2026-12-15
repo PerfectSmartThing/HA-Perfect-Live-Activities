@@ -2,7 +2,12 @@ const CARD_TAG = "perfect-live-activities-card";
 
 class PerfectLiveActivitiesCard extends HTMLElement {
   setConfig(config) { this.config = config || {}; this._render(); }
-  set hass(hass) { this._hass = hass; this._render(); }
+  set hass(hass) {
+    const firstUpdate = !this._hass;
+    this._hass = hass;
+    if (firstUpdate || !this.shadowRoot) this._render();
+    else this.shadowRoot.querySelectorAll("ha-area-picker, ha-device-picker, ha-entity-picker").forEach(picker => { picker.hass = hass; });
+  }
   getCardSize() { return 6; }
 
   async _api(path = "", options = {}) {
@@ -75,6 +80,7 @@ class PerfectLiveActivitiesCard extends HTMLElement {
       :host{display:block}ha-card{overflow:hidden}.wrap{padding:20px}.heading,.section-title,.builder-head{display:flex;align-items:center;justify-content:space-between;gap:16px}.eyebrow,.section-label{font-size:11px;letter-spacing:.12em;font-weight:700;color:var(--secondary-text-color)}h2{margin:4px 0;font-size:22px}h3{margin:5px 0;font-size:17px}p{color:var(--secondary-text-color);margin:4px 0 14px;font-size:13px}.primary,.secondary{background:var(--primary-color);color:white;border:0;border-radius:9px;padding:11px 15px;font-weight:600;cursor:pointer;min-height:42px}.secondary{background:var(--secondary-background-color);color:var(--primary-text-color);border:1px solid var(--divider-color)}.quiet{background:transparent;color:var(--primary-text-color);border:1px solid var(--divider-color);border-radius:8px;padding:9px 12px;cursor:pointer;min-height:40px}.rules{display:grid;gap:9px;margin-top:14px}.rule{border:1px solid var(--divider-color);border-radius:10px;padding:12px;display:flex;align-items:center;justify-content:space-between;gap:10px}.rule strong{display:block}.meta,small{font-size:12px;color:var(--secondary-text-color);margin-top:3px}.rule button{margin-left:6px}.empty{border:1px dashed var(--divider-color);border-radius:10px;padding:18px;text-align:center;color:var(--secondary-text-color)}section{border-top:1px solid var(--divider-color);margin-top:20px;padding-top:18px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0}.grid label,.scope label,.field{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;min-width:0}.grid input,.element input,.element select{box-sizing:border-box;width:100%;min-height:42px;border:1px solid var(--divider-color);border-radius:8px;padding:8px 10px;background:var(--card-background-color);color:var(--primary-text-color);font:inherit;font-weight:400}.scope{padding:14px;border-radius:10px;background:var(--secondary-background-color);display:grid;gap:12px}.scope p{margin:0}.scope ha-area-picker,.scope ha-device-picker,.scope ha-entity-picker,.mini-scope ha-area-picker,.mini-scope ha-device-picker,.mini-scope ha-entity-picker{width:100%;--ha-generic-picker-width:100%}.scope label{gap:4px}.check{flex-direction:row!important;align-items:center}.check input{width:18px;height:18px}.actions{display:flex;gap:8px;margin-top:16px}.hint{margin:12px 0 0}.builder{border:1px solid var(--divider-color);border-radius:12px;padding:14px;margin-top:14px}.builder-head{align-items:flex-start}.elements{display:grid;gap:12px;margin-top:12px}.element{border:1px solid var(--divider-color);border-radius:10px;padding:12px}.element-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}.element-head strong{font-size:14px}.element-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.element label{display:flex;flex-direction:column;gap:5px;font-size:12px;color:var(--secondary-text-color)}.mini-scope{display:grid;gap:7px}.preview{margin-top:14px}.preview-label{font-size:10px;letter-spacing:.1em;color:var(--secondary-text-color);margin-bottom:7px}.preview-card{background:#101820;color:#fff;border-radius:13px;padding:14px;max-width:440px}.preview-top{display:flex;align-items:center;gap:8px}.preview-top strong{font-size:14px;flex:1}.preview-live{font-size:9px;letter-spacing:.08em;color:#7dd3fc}.preview-card #preview-message{font-size:13px;margin:10px 0}.bar{height:5px;border-radius:8px;background:#53606a;overflow:hidden}.bar i{display:block;height:100%;width:40%;background:#2196f3}.preview-card small{display:block;color:#aeb8c2;margin-top:9px}.error{color:var(--error-color);font-size:13px;margin:8px 0}@media(max-width:560px){.heading,.builder-head{align-items:flex-start;flex-direction:column}.grid,.element-grid{grid-template-columns:1fr}.rule{align-items:flex-start}}
       </style>`;
 
+    this.shadowRoot.querySelectorAll("ha-area-picker, ha-device-picker, ha-entity-picker").forEach(picker => { picker.hass = this._hass; });
     const $ = id => this.shadowRoot.getElementById(id);
     $("new").addEventListener("click", () => this._open());
     $("close").addEventListener("click", () => this._close());
@@ -128,6 +134,7 @@ class PerfectLiveActivitiesCard extends HTMLElement {
       </div>
       <div class="element-scope"><div class="section-label">ENTITY SCOPE</div><div class="mini-scope"><ha-area-picker class="area" no-add></ha-area-picker><ha-device-picker class="device"></ha-device-picker><ha-entity-picker class="entity"></ha-entity-picker></div></div>`;
     container.append(row);
+    row.querySelectorAll("ha-area-picker, ha-device-picker, ha-entity-picker").forEach(picker => { picker.hass = this._hass; });
     row.querySelector(".kind").value=element.type||"entity_state";
     row.querySelector(".label").value=element.label||"";
     row.querySelector(".value").value=element.value||"";
